@@ -217,7 +217,7 @@ const Sidebar = () => (
       <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center">
         <FontAwesomeIcon icon={faDumbbell} className="text-white w-5 h-5" />
       </div>
-      <span className="text-white font-bold text-xl tracking-tight">COACHPLUS<span className="text-red-600">.PT</span></span>
+      <span className="text-white font-bold text-xl tracking-tight">Train <span className="text-red-600">UP</span></span>
     </div>
     
     {[
