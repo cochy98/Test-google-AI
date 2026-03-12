@@ -4,26 +4,28 @@
  */
 
 import React, { useState, useReducer, useEffect } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
-  Plus, 
-  Search, 
-  Trash2, 
-  Copy, 
-  GripVertical, 
-  Edit2, 
-  Check, 
-  Save, 
-  ChevronRight, 
-  ChevronLeft, 
-  X, 
-  Star, 
-  Calendar, 
-  Target, 
-  BarChart, 
-  Dumbbell, 
-  Layout, 
-  Clock 
-} from 'lucide-react';
+  faPlus, 
+  faSearch, 
+  faTrashAlt, 
+  faCopy, 
+  faGripVertical, 
+  faEdit, 
+  faCheck, 
+  faSave, 
+  faChevronRight, 
+  faChevronLeft, 
+  faTimes, 
+  faStar as faStarSolid, 
+  faCalendarAlt, 
+  faBullseye, 
+  faChartBar, 
+  faDumbbell, 
+  faThLarge, 
+  faClock 
+} from '@fortawesome/free-solid-svg-icons';
+import { faStar as faStarRegular } from '@fortawesome/free-regular-svg-icons';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   DndContext, 
@@ -213,17 +215,17 @@ const Sidebar = () => (
   <div className="w-64 bg-[#1a1a1a] border-r border-white/10 h-screen sticky top-0 flex flex-col p-4 gap-2">
     <div className="flex items-center gap-2 px-2 mb-8">
       <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center">
-        <Dumbbell className="text-white w-5 h-5" />
+        <FontAwesomeIcon icon={faDumbbell} className="text-white w-5 h-5" />
       </div>
       <span className="text-white font-bold text-xl tracking-tight">COACHPLUS<span className="text-red-600">.PT</span></span>
     </div>
     
     {[
-      { icon: Layout, label: 'Home' },
-      { icon: Calendar, label: 'Agenda' },
-      { icon: Target, label: 'Programmi', active: true },
-      { icon: Dumbbell, label: 'Esercizi' },
-      { icon: BarChart, label: 'Statistiche' },
+      { icon: faThLarge, label: 'Home' },
+      { icon: faCalendarAlt, label: 'Agenda' },
+      { icon: faBullseye, label: 'Programmi', active: true },
+      { icon: faDumbbell, label: 'Esercizi' },
+      { icon: faChartBar, label: 'Statistiche' },
     ].map((item) => (
       <button 
         key={item.label}
@@ -232,7 +234,7 @@ const Sidebar = () => (
           item.active ? "bg-red-600 text-white" : "text-gray-400 hover:bg-white/5 hover:text-white"
         )}
       >
-        <item.icon className="w-4 h-4" />
+        <FontAwesomeIcon icon={item.icon} className="w-4 h-4" />
         {item.label}
       </button>
     ))}
@@ -284,7 +286,7 @@ export default function App() {
                 step === 1 && "opacity-0 pointer-events-none"
               )}
             >
-              <ChevronLeft className="w-5 h-5" />
+              <FontAwesomeIcon icon={faChevronLeft} className="w-5 h-5" />
             </button>
             <div>
               <h1 className="text-lg font-semibold tracking-tight">
@@ -296,12 +298,12 @@ export default function App() {
                 <span className="flex items-center gap-1">
                   {saveStatus === 'saving' ? (
                     <>
-                      <Clock className="w-3 h-3 animate-spin" />
+                      <FontAwesomeIcon icon={faClock} className="w-3 h-3 animate-spin" />
                       Salvataggio...
                     </>
                   ) : (
                     <>
-                      <Check className="w-3 h-3 text-green-500" />
+                      <FontAwesomeIcon icon={faCheck} className="w-3 h-3 text-green-500" />
                       Salvato
                     </>
                   )}
@@ -315,7 +317,7 @@ export default function App() {
               onClick={() => setSaveStatus('saving')}
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 transition-colors"
             >
-              <Save className="w-4 h-4" />
+              <FontAwesomeIcon icon={faSave} className="w-4 h-4" />
               Salva Bozza
             </button>
             {step === 2 && (
@@ -323,7 +325,7 @@ export default function App() {
                 onClick={handleFinalize}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-red-600 hover:bg-red-700 transition-colors shadow-lg shadow-red-600/20"
               >
-                <Check className="w-4 h-4" />
+                <FontAwesomeIcon icon={faCheck} className="w-4 h-4" />
                 Finalizza
               </button>
             )}
@@ -494,7 +496,7 @@ function Step1Metadata({ protocol, dispatch, onNext }: { protocol: TrainingProto
             className="flex items-center gap-2 px-8 py-3 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-red-600/20"
           >
             Avanti
-            <ChevronRight className="w-4 h-4" />
+            <FontAwesomeIcon icon={faChevronRight} className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -660,14 +662,14 @@ function DayColumn({ day, onAddExercise, onEditExercise, onCopyExercise, onRemov
                 className="p-1.5 rounded-lg hover:bg-white/5 text-gray-400 transition-colors"
                 title="Copia giorno"
               >
-                <Copy className="w-3.5 h-3.5" />
+                <FontAwesomeIcon icon={faCopy} className="w-3.5 h-3.5" />
               </button>
               <button 
                 onClick={() => confirm('Svuotare il giorno?') && onClearDay()}
                 className="p-1.5 rounded-lg hover:bg-red-600/10 text-gray-400 hover:text-red-500 transition-colors"
                 title="Svuota giorno"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <FontAwesomeIcon icon={faTrashAlt} className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -676,7 +678,7 @@ function DayColumn({ day, onAddExercise, onEditExercise, onCopyExercise, onRemov
             onClick={onAddExercise}
             className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-dashed border-white/20 hover:border-red-600/50 hover:bg-red-600/5 text-xs font-medium text-gray-400 hover:text-red-500 transition-all"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <FontAwesomeIcon icon={faPlus} className="w-3.5 h-3.5" />
             Aggiungi esercizio
           </button>
         </div>
@@ -695,7 +697,7 @@ function DayColumn({ day, onAddExercise, onEditExercise, onCopyExercise, onRemov
           </SortableContext>
           {day.exercises.length === 0 && (
             <div className="h-full flex flex-col items-center justify-center text-gray-600 py-12">
-              <Dumbbell className="w-8 h-8 opacity-20 mb-2" />
+              <FontAwesomeIcon icon={faDumbbell} className="w-8 h-8 opacity-20 mb-2" />
               <span className="text-[10px] font-medium uppercase tracking-widest">Nessun esercizio</span>
             </div>
           )}
@@ -756,13 +758,13 @@ function SortableExerciseCard({ exercise, onEdit, onRemove, onCopy }: {
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-2">
           <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing text-gray-300 hover:text-gray-500">
-            <GripVertical className="w-4 h-4" />
+            <FontAwesomeIcon icon={faGripVertical} className="w-4 h-4" />
           </div>
           <h4 className="text-sm font-bold text-gray-900 leading-tight">{exercise.name}</h4>
         </div>
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-          <button onClick={onEdit} className="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600"><Edit2 className="w-3 h-3" /></button>
-          <button onClick={onRemove} className="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500"><Trash2 className="w-3 h-3" /></button>
+          <button onClick={onEdit} className="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600"><FontAwesomeIcon icon={faEdit} className="w-3 h-3" /></button>
+          <button onClick={onRemove} className="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500"><FontAwesomeIcon icon={faTrashAlt} className="w-3 h-3" /></button>
         </div>
       </div>
 
@@ -772,7 +774,7 @@ function SortableExerciseCard({ exercise, onEdit, onRemove, onCopy }: {
         </div>
         {exercise.rest && (
           <div className="text-[10px] font-medium text-gray-400 flex items-center gap-1">
-            <Clock className="w-3 h-3" />
+            <FontAwesomeIcon icon={faClock} className="w-3 h-3" />
             {exercise.rest}
           </div>
         )}
@@ -811,7 +813,7 @@ function ExerciseSearchModal({ isOpen, onClose, onSelect }: { isOpen: boolean, o
         <div className="p-6 border-b border-gray-100 flex items-center justify-between">
           <h2 className="text-xl font-bold text-gray-900">Aggiungi Esercizio</h2>
           <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-100 text-gray-400 transition-colors">
-            <X className="w-5 h-5" />
+            <FontAwesomeIcon icon={faTimes} className="w-5 h-5" />
           </button>
         </div>
 
@@ -833,7 +835,7 @@ function ExerciseSearchModal({ isOpen, onClose, onSelect }: { isOpen: boolean, o
         <div className="p-6 space-y-4">
           <div className="flex gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <FontAwesomeIcon icon={faSearch} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input 
                 type="text"
                 placeholder="Cerca esercizio..."
@@ -862,7 +864,7 @@ function ExerciseSearchModal({ isOpen, onClose, onSelect }: { isOpen: boolean, o
               <div key={ex.id} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-red-600/20 hover:bg-red-50/30 transition-all group">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
-                    <Dumbbell className="w-6 h-6" />
+                    <FontAwesomeIcon icon={faDumbbell} className="w-6 h-6" />
                   </div>
                   <div>
                     <h4 className="font-bold text-gray-900 text-sm">{ex.name}</h4>
@@ -875,7 +877,7 @@ function ExerciseSearchModal({ isOpen, onClose, onSelect }: { isOpen: boolean, o
                 </div>
                 <div className="flex items-center gap-3">
                   <button className="text-gray-300 hover:text-yellow-400 transition-colors">
-                    <Star className={cn("w-4 h-4", ex.isFavorite && "fill-yellow-400 text-yellow-400")} />
+                    <FontAwesomeIcon icon={ex.isFavorite ? faStarSolid : faStarRegular} className={cn("w-4 h-4", ex.isFavorite && "text-yellow-400")} />
                   </button>
                   <button 
                     onClick={() => onSelect(ex)}
@@ -888,7 +890,7 @@ function ExerciseSearchModal({ isOpen, onClose, onSelect }: { isOpen: boolean, o
             ))}
             {filteredExercises.length === 0 && (
               <div className="py-12 text-center text-gray-400">
-                <Search className="w-8 h-8 mx-auto mb-2 opacity-20" />
+                <FontAwesomeIcon icon={faSearch} className="w-8 h-8 mx-auto mb-2 opacity-20" />
                 <p className="text-sm font-medium">Nessun esercizio trovato</p>
               </div>
             )}
@@ -936,7 +938,7 @@ function ExerciseConfigPanel({ isOpen, exercise, onClose, onSave }: {
             <p className="text-xs text-gray-500 uppercase tracking-wider font-bold">{exercise.muscleGroup}</p>
           </div>
           <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-200 text-gray-400 transition-colors">
-            <X className="w-5 h-5" />
+            <FontAwesomeIcon icon={faTimes} className="w-5 h-5" />
           </button>
         </div>
 
