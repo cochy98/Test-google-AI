@@ -333,7 +333,10 @@ export default function App() {
         </header>
 
         {/* Content */}
-        <div className="p-8 max-w-[1600px] mx-auto w-full">
+        <div className={cn(
+          "flex-1 w-full mx-auto",
+          step === 1 ? "p-8 max-w-[1200px]" : "p-6"
+        )}>
           <AnimatePresence mode="wait">
             {step === 1 ? (
               <Step1Metadata 
@@ -568,7 +571,7 @@ function Step2WorkoutBuilder({ protocol, dispatch }: { protocol: TrainingProtoco
   };
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col h-full space-y-6">
       <DndContext 
         sensors={sensors}
         collisionDetection={closestCenter}
@@ -576,7 +579,7 @@ function Step2WorkoutBuilder({ protocol, dispatch }: { protocol: TrainingProtoco
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4 flex-1">
           {protocol.days.map((day) => (
             <DayColumn 
               key={day.id} 
@@ -646,8 +649,8 @@ function DayColumn({ day, onAddExercise, onEditExercise, onCopyExercise, onRemov
   const [showCopyMenu, setShowCopyMenu] = useState(false);
 
   return (
-    <div className="flex flex-col gap-4 min-w-[200px]">
-      <div className="bg-[#1a1a1a] rounded-xl border border-white/10 flex flex-col h-full min-h-[500px]">
+    <div className="flex flex-col gap-4 h-full min-w-0">
+      <div className="bg-[#1a1a1a] rounded-xl border border-white/10 flex flex-col h-full min-h-[600px]">
         <div className="p-4 border-b border-white/10 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
