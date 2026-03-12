@@ -733,6 +733,7 @@ function SortableExerciseCard({ exercise, onEdit, onRemove, onCopy }: {
   onCopy: (targetId: string) => void,
   key?: string
 }) {
+  const [showCopyMenu, setShowCopyMenu] = useState(false);
   const {
     attributes,
     listeners,
@@ -753,7 +754,7 @@ function SortableExerciseCard({ exercise, onEdit, onRemove, onCopy }: {
     <div 
       ref={setNodeRef} 
       style={style}
-      className="group bg-white rounded-xl p-3 border border-transparent hover:border-red-600/30 shadow-sm transition-all"
+      className="group relative bg-white rounded-xl p-3 border border-transparent hover:border-red-600/30 shadow-sm transition-all"
     >
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-2">
@@ -763,10 +764,38 @@ function SortableExerciseCard({ exercise, onEdit, onRemove, onCopy }: {
           <h4 className="text-sm font-bold text-gray-900 leading-tight">{exercise.name}</h4>
         </div>
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <button 
+            onClick={() => setShowCopyMenu(!showCopyMenu)} 
+            className="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600"
+            title="Copia in un altro giorno"
+          >
+            <FontAwesomeIcon icon={faCopy} className="w-3 h-3" />
+          </button>
           <button onClick={onEdit} className="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600"><FontAwesomeIcon icon={faEdit} className="w-3 h-3" /></button>
           <button onClick={onRemove} className="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500"><FontAwesomeIcon icon={faTrashAlt} className="w-3 h-3" /></button>
         </div>
       </div>
+
+      {showCopyMenu && (
+        <div className="absolute right-0 top-8 z-50 bg-[#252525] border border-white/10 rounded-xl shadow-2xl p-2 min-w-[150px]">
+          <div className="px-2 py-1 text-[9px] font-bold text-gray-500 uppercase tracking-wider flex justify-between items-center">
+            Copia in...
+            <button onClick={() => setShowCopyMenu(false)} className="hover:text-white"><FontAwesomeIcon icon={faTimes} className="w-2 h-2" /></button>
+          </div>
+          {['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(id => (
+            <button 
+              key={id}
+              onClick={() => {
+                onCopy(id);
+                setShowCopyMenu(false);
+              }}
+              className="w-full text-left px-2 py-1.5 rounded-lg text-[11px] text-gray-300 hover:bg-white/5 hover:text-white transition-colors"
+            >
+              {id === 'mon' ? 'Lunedì' : id === 'tue' ? 'Martedì' : id === 'wed' ? 'Mercoledì' : id === 'thu' ? 'Giovedì' : id === 'fri' ? 'Venerdì' : id === 'sat' ? 'Sabato' : 'Domenica'}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2">
         <div className="text-[11px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
